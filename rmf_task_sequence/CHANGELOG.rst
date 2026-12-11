@@ -2,8 +2,8 @@
 Changelog for package rmf_task_sequence
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.12.1 (2026-12-11)
+-------------------
 * Return the header in GoToPlace when no destination is reachable (`#159 <https://github.com/open-rmf/rmf_task/issues/159>`_)
 * Merge pull request `#153 <https://github.com/open-rmf/rmf_task/issues/153>`_ from HappySamuel/fix/150-cancel-while-interrupted
   Fix cancelling or killing a task while it is interrupted
