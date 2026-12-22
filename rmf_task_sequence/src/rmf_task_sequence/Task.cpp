@@ -454,10 +454,17 @@ rmf_task::Event::Status Task::Active::status_overview() const
 {
   if (_active_phase)
   {
-    if (!_pending_phases.empty())
+    const auto phase_event = _active_phase->final_event();
+    if (phase_event->finished() && !_pending_phases.empty())
+    {
+      // The current phase has switched to a finished status, which might mean
+      // it was cancelled, killed, skipped, or completed. There are still
+      // pending phases, so we do not want any of these finished statuses being
+      // propagated upwards.
       return Event::Status::Underway;
+    }
 
-    return _active_phase->final_event()->status();
+    return phase_event->status();
   }
 
   if (_completed_phases.empty() && _pending_phases.empty())
